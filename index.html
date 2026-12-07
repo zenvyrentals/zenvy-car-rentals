@@ -593,3 +593,20 @@ footer a:hover{color:var(--bone)}
 </script>
 </body>
 </html>
+<script>
+  const WHATSAPP_NUMBER = "2348083220478";
+
+  document.querySelector("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const form = e.target;
+    let message = "*New Reservation Request*\n\n";
+
+    form.querySelectorAll("input, select, textarea").forEach(function (el) {
+      if (["submit", "button"].includes(el.type) || !el.value.trim()) return;
+      const label = (el.labels && el.labels[0] && el.labels[0].innerText.trim()) || el.name || "Field";
+      message += `*${label}:* ${el.value.trim()}\n`;
+    });
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+  });
+</script>
